@@ -3,110 +3,90 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="description" content="Find a friendly study partner, practice for exams, and get helpful study tips." />
     <title>Study Buddy Matcher</title>
-    <meta name="description" content="Find the right classmate to study with." />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="welcome-screen" id="welcomeScreen" aria-hidden="true">
+      <div class="welcome-logo"><span>SB</span></div>
+      <p>Learning is better together</p>
+    </div>
+
     <header class="site-header">
-      <a class="brand" href="#" aria-label="Study Buddy home">
-        <span class="brand-mark">SB</span>
-        <span>Study Buddy</span>
-      </a>
+      <a class="brand" href="#home" aria-label="Study Buddy home"><span class="brand-mark">SB</span><span>Study Buddy</span></a>
       <nav aria-label="Main navigation">
-        <a class="active" href="#matches">Matches</a>
-        <button class="avatar" type="button" aria-label="Open profile">V</button>
+        <a href="#matches">Buddies</a><a href="#practice">Practice</a><a href="#help">Study help</a>
+        <button class="avatar" id="profileButton" type="button" aria-label="Add a student">＋</button>
       </nav>
     </header>
 
-    <main>
+    <main id="home">
       <section class="hero">
         <div>
-          <p class="eyebrow">Campus study network</p>
-          <h1>Find your study match</h1>
-          <p class="intro">Meet classmates who learn the way you do and share your schedule.</p>
+          <p class="eyebrow">A friendly place to learn</p>
+          <h1>Study is better<br />together.</h1>
+          <p class="intro">Find a study buddy, try a practice quiz, or ask for a helpful study tip.</p>
         </div>
-        <button class="primary" id="profileButton" type="button">Edit your profile</button>
+        <div class="hero-actions"><a class="primary" href="#matches">Find a buddy <span aria-hidden="true">↗</span></a><button class="secondary" id="addStudentTop" type="button">＋ Add a student</button></div>
       </section>
 
-      <section class="filter-panel" aria-label="Match filters">
-        <label>
-          Subject
-          <select id="subjectFilter">
-            <option value="All">All subjects</option>
-            <option value="Mathematics">Mathematics</option>
-            <option value="Science">Science</option>
-            <option value="English">English</option>
-            <option value="History">History</option>
-            <option value="Computer Science">Computer Science</option>
-          </select>
-        </label>
-        <label>
-          Free period
-          <select id="timeFilter">
-            <option value="All">Any time</option>
-            <option value="Before school">Before school</option>
-            <option value="Lunch">Lunch</option>
-            <option value="After school">After school</option>
-          </select>
-        </label>
-        <label>
-          Study style
-          <select id="styleFilter">
-            <option value="All">Any style</option>
-            <option value="Quiet">Quiet</option>
-            <option value="Collaborative">Collaborative</option>
-            <option value="Active recall">Active recall</option>
-          </select>
-        </label>
+      <section class="filter-panel" aria-label="Find a study buddy">
+        <label>Grade<select id="gradeFilter"><option value="All">All grades</option></select></label>
+        <label>Subject<select id="subjectFilter"><option value="All">All subjects</option><option>Mathematics</option><option>Science</option><option>English</option><option>History</option><option>Computer Science</option></select></label>
+        <label>Free time<select id="timeFilter"><option value="All">Any time</option><option>Before school</option><option>Lunch</option><option>After school</option></select></label>
+        <label>Study style<select id="styleFilter"><option value="All">Any style</option><option>Quiet</option><option>Collaborative</option><option>Active recall</option></select></label>
       </section>
 
       <section id="matches" class="matches-section">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Recommended for you</p>
-            <h2>Great matches</h2>
-          </div>
-          <p id="matchCount">5 matches</p>
-        </div>
+        <div class="section-heading"><div><p class="eyebrow">Friendly classmates</p><h2>Study buddies</h2></div><div class="heading-actions"><span id="matchCount" class="count-pill">0 students</span><button class="small-button" id="addStudentButton" type="button">＋ Add student</button></div></div>
         <div class="match-grid" id="matchGrid"></div>
       </section>
+
+      <section class="feature-section" id="partnerQuiz">
+        <div class="feature-copy"><p class="eyebrow">Get to know your study style</p><h2>Take the partner quiz</h2><p>Tell us what and how you like to study. We’ll show classmates with similar study preferences.</p></div>
+        <form class="inline-form" id="partnerQuizForm">
+          <label>Your student<select id="quizStudent" required></select></label>
+          <label>Best study style<select id="quizStyle"><option>Collaborative</option><option>Quiet</option><option>Active recall</option></select></label>
+          <label>Best time to study<select id="quizTime"><option>Lunch</option><option>Before school</option><option>After school</option></select></label>
+          <label>Favorite subject<select id="quizSubject"><option>Mathematics</option><option>Science</option><option>English</option><option>History</option><option>Computer Science</option></select></label>
+          <button class="primary" type="submit">See my best matches</button>
+        </form>
+      </section>
+
+      <section class="practice-section" id="practice">
+        <div class="section-heading"><div><p class="eyebrow">Little steps add up</p><h2>Exam practice</h2></div><span class="section-note">Choose a grade and subject</span></div>
+        <form class="practice-controls" id="practiceForm">
+          <label>Grade<select id="practiceGrade"></select></label>
+          <label>Subject<select id="practiceSubject"><option>Mathematics</option><option>Science</option><option>English</option><option>History</option></select></label>
+          <button class="primary" type="submit">Start a quick quiz</button>
+        </form>
+        <div class="quiz-box" id="quizBox" hidden></div>
+      </section>
+
+      <section class="help-section" id="help">
+        <div class="help-intro"><span class="bot-icon" aria-hidden="true">✦</span><div><p class="eyebrow">A kind study helper</p><h2>Need a little help?</h2><p>Ask for a simple study tip or choose a question below.</p></div></div>
+        <div class="chat-box" aria-label="Study helper chat">
+          <div class="chat-messages" id="chatMessages" aria-live="polite"><p class="bot-message">Hi! I can share study tips, help you plan a break, or suggest how to start a tricky question. What are you working on?</p></div>
+          <div class="quick-prompts"><button type="button" data-prompt="How can I focus?">Help me focus</button><button type="button" data-prompt="How should I study for a test?">Test study tip</button><button type="button" data-prompt="I feel stuck">I feel stuck</button></div>
+          <form id="chatForm" class="chat-form"><label class="visually-hidden" for="chatInput">Ask the study helper</label><input id="chatInput" maxlength="180" placeholder="Type a study question…" autocomplete="off" required /><button class="primary" type="submit">Ask</button></form>
+          <p class="privacy-note">This demo helper uses simple built-in tips. Don’t share your full name, school, address, or other private details.</p>
+        </div>
+      </section>
+      <footer><span>Study Buddy</span><span>A demo for learning together. Ask a trusted adult for help with anything that feels unsafe.</span></footer>
     </main>
 
-    <dialog id="profileDialog">
-      <form id="profileForm" method="dialog">
-        <div class="dialog-heading">
-          <div>
-            <p class="eyebrow">Your preferences</p>
-            <h2>Edit profile</h2>
-          </div>
-          <button class="close-button" id="closeProfile" type="button" aria-label="Close">×</button>
-        </div>
-        <label>Name<input id="nameInput" name="name" value="V" required /></label>
-        <label>Subject
-          <select id="profileSubject" name="subject">
-            <option>Mathematics</option>
-            <option>Science</option>
-            <option>English</option>
-            <option>History</option>
-            <option>Computer Science</option>
-          </select>
-        </label>
-        <label>Free period
-          <select id="profileTime" name="time">
-            <option>Lunch</option>
-            <option>Before school</option>
-            <option>After school</option>
-          </select>
-        </label>
-        <label>Study style
-          <select id="profileStyle" name="style">
-            <option>Collaborative</option>
-            <option>Quiet</option>
-            <option>Active recall</option>
-          </select>
-        </label>
-        <button class="primary full-width" value="save" type="submit">Save preferences</button>
+    <dialog id="studentDialog">
+      <form id="studentForm">
+        <div class="dialog-heading"><div><p class="eyebrow">Join the study crew</p><h2>Add a student</h2></div><button class="close-button" id="closeStudent" type="button" aria-label="Close">×</button></div>
+        <p class="form-hint">Use a first name or nickname only. This demo saves student cards on this device.</p>
+        <label>First name or nickname<input id="studentName" maxlength="24" required placeholder="For example, Alex" /></label>
+        <label>Grade<select id="studentGrade" required></select></label>
+        <label>Favorite subject<select id="studentSubject"><option>Mathematics</option><option>Science</option><option>English</option><option>History</option><option>Computer Science</option></select></label>
+        <label>Study style<select id="studentStyle"><option>Collaborative</option><option>Quiet</option><option>Active recall</option></select></label>
+        <label>Free time<select id="studentTime"><option>Lunch</option><option>Before school</option><option>After school</option></select></label>
+        <button class="primary full-width" type="submit">Add student</button>
       </form>
     </dialog>
 
