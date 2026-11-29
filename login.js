@@ -1,29 +1,16 @@
 (()=>{'use strict';
-const KEY='studyBuddyAccountsV1',ACTIVE='studyBuddyActiveAccountV1',DATA='studyBuddyFinalV1';
-const form=document.querySelector('#loginForm'),notice=document.querySelector('#notice'),nameInput=document.querySelector('#nickname'),pinInput=document.querySelector('#pin');
-const createButton=document.querySelector('#createLogin'),forgetButton=document.querySelector('#forgetLogin');
-if(!form||!notice)return;
-const accounts=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}};
-function tell(text,ok=false){notice.textContent=text;notice.style.color=ok?'#315c45':'#9b5948'}
-function updateOpener(name){
-  try{
-    const w=window.opener;if(!w||w.closed)return;
-    const btn=w.document.querySelector('#loginButton');
-    if(btn){btn.textContent=`✓ ${name}`;btn.classList.add('login-confirmed');btn.setAttribute('aria-label',`Signed in locally as ${name}`);}
-    const state=JSON.parse(w.localStorage.getItem(DATA)||'{}'),list=w.document.querySelector('#leaderboardList');
-    if(!list)return;
-    const learners=(state.students||[]).map(s=>({name:s.name,id:String(s.id||'').replace(/[^a-z0-9]/gi,'').slice(-6).toUpperCase()||'LOCAL',points:(s.scores||[]).reduce((n,x)=>n+(Number(x.score)||0),0)+(s.goals||[]).filter(g=>g.done).length*2}));
-    learners.push({name:'Demo learner',id:'DEMO01',points:18},{name:'Practice pal',id:'DEMO02',points:14});
-    list.innerHTML=learners.sort((a,b)=>b.points-a.points).slice(0,5).map(x=>`<li class="${x.name.toLowerCase()===name.toLowerCase()?'login-highlight':''}"><span><b>${escapeText(x.name)}</b><small>Demo ID: ${x.id}</small></span><b>${x.points} demo points</b></li>`).join('');
-    let note=w.document.querySelector('#leaderboardPrivacyNote');
-    if(!note){note=w.document.createElement('p');note.id='leaderboardPrivacyNote';note.className='tiny';list.after(note)}
-    note.textContent='Demo IDs are local learner labels, not contact details. For student privacy, do not show phone numbers, emails, or other personal contact information on a leaderboard.';
-    let style=w.document.querySelector('#loginHighlightStyle');if(!style){style=w.document.createElement('style');style.id='loginHighlightStyle';style.textContent='.login-confirmed{background:#dcebdd!important;color:#214d36!important;border:2px solid #6f9c73!important}.login-highlight{background:#fff2cc;border-radius:10px;padding:10px;outline:2px solid #d5aa4a}.login-highlight small{display:block;color:#52675a;font-size:.8em}';w.document.head.append(style)}
-  }catch(error){console.warn('Could not update the parent app view:',error)}
-}
-function escapeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showSignedIn(name){form.querySelectorAll('label,#createLogin,.primary').forEach(el=>el.hidden=true);if(forgetButton)forgetButton.hidden=false;tell(`You’re signed in as ${name}. Your local demo login is saved on this browser.`,true);updateOpener(name)}
-const existingSession=localStorage.getItem(ACTIVE);if(existingSession)showSignedIn(existingSession);
-function signIn(create){const name=nameInput.value.trim(),pin=pinInput.value;if(name.length<2||pin.length<4||pin.length>8){tell('Use a nickname (2+ characters) and a demo PIN of 4–8 characters.');return}const list=accounts(),existing=list.find(a=>a.name.toLowerCase()===name.toLowerCase());if(create&&existing){tell('That nickname already has a demo profile. Try logging in.');return}if(!create&&(!existing||existing.pin!==pin)){tell('No matching local demo profile. Choose “Create local demo profile” first.');return}try{if(create){list.push({name,pin});localStorage.setItem(KEY,JSON.stringify(list))}localStorage.setItem(ACTIVE,name);showSignedIn(name)}catch{tell('Could not save this demo login in browser storage.')}}
-form.addEventListener('submit',e=>{e.preventDefault();signIn(false)});createButton?.addEventListener('click',()=>signIn(true));forgetButton?.addEventListener('click',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(ACTIVE);form.querySelectorAll('label,#createLogin,.primary').forEach(el=>el.hidden=false);forgetButton.hidden=true;if(nameInput)nameInput.value='';if(pinInput)pinInput.value='';tell('Saved demo login removed. You can create a new local profile.',true);updateOpener('')}catch{tell('Could not clear the saved demo login.')}});
+const ACTIVE='studyBuddyActiveAccountV1', DATA='studyBuddyFinalV1';
+const form=document.querySelector('#loginForm'), notice=document.querySelector('#notice'), proceed=document.querySelector('#proceedButton'), switchButton=document.querySelector('#switchProfile'), grade=document.querySelector('#grade'), status=document.querySelector('#firebaseStatus');
+if(!form)return;
+for(let n=1;n<=12;n++){const suffix=n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');grade.add(new Option(`${n}${suffix} grade`,String(n)));}
+const configured=()=>{const c=window.STUDY_BUDDY_FIREBASE_CONFIG||{};return !!(c.apiKey&&c.projectId&&c.appId&&!c.apiKey.includes('YOUR_')&&!c.projectId.includes('YOUR_'))};
+function getAccount(){try{return JSON.parse(localStorage.getItem(ACTIVE)||'null')}catch{return null}}
+function showAccount(account){form.hidden=true;proceed.hidden=false;switchButton.hidden=false;notice.textContent=`Details saved for ${account.name}. Your learner profile is ready.`;status.textContent=account.firebaseUid?'Firebase anonymous sign-in is active. Your study reports remain in this browser.':'Local demo sign-in is active. Your study reports remain in this browser.';}
+let existing=getAccount();if(existing)showAccount(existing);
+switchButton.addEventListener('click',()=>{try{localStorage.removeItem(ACTIVE)}catch{};form.reset();form.hidden=false;proceed.hidden=true;switchButton.hidden=true;notice.textContent='Enter the learner details to use on this device.';});
+proceed.addEventListener('click',()=>{location.href='./index.html'});
+form.addEventListener('submit',async e=>{e.preventDefault();const name=document.querySelector('#nickname').value.trim(),g=grade.value,section=document.querySelector('#section').value.trim().slice(0,12);if(name.length<2||!g){notice.textContent='Please enter a name of at least two characters and choose a grade.';return;}const account={id:`local-${Date.now().toString(36)}`,name,grade:Number(g),section,createdAt:new Date().toISOString()};
+ if(configured()){try{const c=window.STUDY_BUDDY_FIREBASE_CONFIG;const [appSdk,authSdk]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js')]);const app=appSdk.initializeApp(c);const credential=await authSdk.signInAnonymously(authSdk.getAuth(app));account.firebaseUid=credential.user.uid;}catch(error){console.warn('Firebase sign-in unavailable; continuing with local profile.',error);status.textContent='Firebase sign-in was unavailable. Saved as a local demo profile instead.';}}
+ try{localStorage.setItem(ACTIVE,JSON.stringify(account));const state=JSON.parse(localStorage.getItem(DATA)||'{"students":[]}');state.students=Array.isArray(state.students)?state.students:[];if(!state.students.some(s=>s.id===account.id)){state.students.push({id:account.id,name:account.name,grade:account.grade,section:account.section,scores:[],goals:[],sessions:[],diary:[],cards:[],streak:0,lastStudy:'',board:''});}state.active=account.id;localStorage.setItem(DATA,JSON.stringify(state));showAccount(account);}catch(error){notice.textContent='This browser could not save the profile. Check storage settings and try again.';console.error(error);}
+});
 })();

@@ -1,24 +1,26 @@
-# Study Buddy — final demo app
+# Study Buddy — your little learning space
 
-A mobile-friendly learning demo built with static HTML, CSS, and JavaScript. Open `index.html` or publish the repository with GitHub Pages.
+A mobile-friendly, static learning app for students. The first page is the decorative learner setup screen; after saving a nickname, grade, and optional section, use **Proceed to the Study Buddy** to open the app. The local profile is remembered in this browser, so returning learners can proceed without filling it in again. Account can be opened in a separate popup from the app.
 
 ## Included
 
-- Student profiles with grades 1st–12th and locally saved progress
-- Partner compatibility quiz and fictional demo classmates
-- Five grade-aware practice levels with ten questions per level
-- Study scheduling, browser reminder opt-in, goals, and gentle streak tracking
-- School diary, flashcards with spaced-review intervals, and a drawing whiteboard
-- Progress and adult/teacher summaries, printable reports, and Excel-compatible CSV downloads
-- Local demo chat with report controls, privacy reminders, and a friendly help bot
-- Larger text and reading-friendly settings, keyboard focus styling, reduced-motion support, and offline caching
-- Decorative login in a separate popup window with a same-origin local demo profile
-- A 2.5-second opening animation of a pencil sketching a staircase and a student stepping up
+- Local learner profiles, add/select student profiles, grades 1st–12th, and a private learner summary
+- Five grade-aware quiz levels with ten questions each and saved results
+- Individual learner progress reports, printable summaries, and Excel-compatible all-time/monthly CSV downloads
+- Study goals and streaks, scheduling, diary, flashcards with spaced review, and achievement badges
+- Drawing whiteboard, demo study-style matching, demo classroom codes, and browser notification permission
+- Parent/teacher progress summary, local reportable help-bot chat, and adult-supervision reminder
+- Keyboard-accessible controls, visible focus, larger text, reading mode, reduced-motion support, responsive layout, and offline cache
+- An animated learning path, with a student stepping up a pencil-sketched staircase
+
+## Firebase setup (optional)
+
+The app works in local demo mode without Firebase. To turn on Firebase **anonymous authentication**, create a Firebase web app, enable **Authentication → Sign-in method → Anonymous**, and replace the four placeholder values in `firebase-config.js` with that app's `apiKey`, `authDomain`, `projectId`, and `appId`. Serve the app over HTTPS or localhost. If Firebase is not configured or unavailable, sign-in falls back to local demo mode. Firebase sign-in does not upload student records: profile details, quiz results, notes, drawings, and CSV reports stay in this browser.
 
 ## Privacy and demo limitations
 
-This is a front-end demonstration. Profiles, diary entries, drawings, and progress stay in browser storage on the current device. Login is not authentication; classroom codes do not connect to a real class; demo classmates are fictional; chat reporting is not connected to a moderator; and reminders are controlled by browser permission. Do not enter real passwords or sensitive personal information.
+Do not enter passwords, email addresses, phone numbers, or other sensitive contact information. There is intentionally no leaderboard and no display of student contact details. Demo matching uses fictional classmates. Classroom codes are local labels, chat reports are saved locally and are **not sent to a moderator**, and browser reminders depend on notification permission. Use with a trusted adult.
 
 ## Run locally
 
-Serve the files over localhost to enable service-worker offline caching. For example, run `python -m http.server` from the repository directory and open `http://localhost:8000`.
+From the repository directory, run `python -m http.server` and visit `http://localhost:8000`. GitHub Pages also serves the static app. Offline caching requires HTTPS or localhost.
