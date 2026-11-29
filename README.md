@@ -5,7 +5,7 @@ A mobile-friendly learning demo built with static HTML, CSS, and JavaScript. Ope
 ## Included
 
 - Student profiles with grades 1st–12th and locally saved progress
-- Partner compatibility quiz and fictional demo classmates/leaderboard
+- Partner compatibility quiz and fictional demo classmates
 - Five grade-aware practice levels with ten questions per level
 - Study scheduling, browser reminder opt-in, goals, and gentle streak tracking
 - School diary, flashcards with spaced-review intervals, and a drawing whiteboard
@@ -17,7 +17,7 @@ A mobile-friendly learning demo built with static HTML, CSS, and JavaScript. Ope
 
 ## Privacy and demo limitations
 
-This is a front-end demonstration. Profiles, diary entries, drawings, and progress stay in browser storage on the current device. Login is not authentication; classroom codes do not connect to a real class; demo classmates and leaderboard entries are fictional; chat reporting is not connected to a moderator; and reminders are controlled by browser permission. Do not enter real passwords or sensitive personal information.
+This is a front-end demonstration. Profiles, diary entries, drawings, and progress stay in browser storage on the current device. Login is not authentication; classroom codes do not connect to a real class; demo classmates are fictional; chat reporting is not connected to a moderator; and reminders are controlled by browser permission. Do not enter real passwords or sensitive personal information.
 
 ## Run locally
 
