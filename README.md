@@ -1,20 +1,16 @@
-# Study Buddy — Demo
+# Study Buddy — Expanded Demo
 
-A mobile, browser-only study companion for grades 1–12. This build includes demo-only forms of:
+Demo features include:
 
-- Study-session planning with shared times
-- Goals and streak tracking
-- Family/teacher progress summary
-- Moderated local message wall with content checks and report/hide controls
-- Quizzes and flashcards with local review scheduling
-- Subject progress reports and earned badges
-- Larger text, dyslexia-friendly font, and text-to-speech controls
-- Offline app caching
-- Classroom code labels (not real verification)
-- Browser notification permission demos
-- Local privacy controls and supervised-mode label
-- Leaderboard based on demo activity points
+- Grade and subject matching
+- 5 quiz levels with 10 questions per level
+- Grade-aware quiz selection from grades 1–12
+- A local school diary with dated summaries
+- Monthly work report and Excel-compatible CSV download
+- Mouse/touch/pen whiteboard with undo, eraser, clear and PNG save
+- Shared demo study sessions, goals, streaks and flashcards
+- Demo progress, badges and local leaderboard
+- Text size, dyslexia font and text-to-speech controls
+- Offline app cache after the first HTTPS visit
 
-## Safety note
-
-This is not a secure child-safety or school system. It has no real accounts, authentication, verified adults, classroom verification, public chat, backend, or cross-device synchronization. Everything is stored in the visitor's browser and should be treated as a prototype. Do not enter real names or personal details. Real implementation requires a secure backend and safeguarding review.
+This is a browser-only prototype. Data is not sent to a server and is not a real school record, verified teacher report or secure student account. CSV and JSON exports are the visitor's responsibility. Do not enter real personal information.
