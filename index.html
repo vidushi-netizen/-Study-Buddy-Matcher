@@ -11,7 +11,18 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="intro" id="intro" aria-label="Welcome to Study Buddy"><div class="intro-orbit orbit-one"></div><div class="intro-orbit orbit-two"></div><div class="intro-book">✦</div><div class="intro-title">study<span>buddy</span></div><p>Big ideas start small.</p><div class="intro-progress"><i></i></div></div>
+  <div class="intro" id="intro" role="img" aria-label="A pencil draws a learning staircase toward Study Buddy">
+    <div class="intro-sky"><span class="learning-spark spark-a">A</span><span class="learning-spark spark-b">7</span><span class="learning-spark spark-c">✦</span></div>
+    <svg class="intro-drawing" viewBox="0 0 320 210" aria-hidden="true">
+      <path class="draw-path" d="M38 176 H94 V146 H150 V116 H206 V86 H266" />
+      <path class="draw-pencil" d="M266 86 l12 -12 l12 12 l-12 12 z" />
+      <circle class="draw-star" cx="266" cy="86" r="24" />
+    </svg>
+    <div class="intro-book">✦</div>
+    <div class="intro-title">study<span>buddy</span></div>
+    <p>Your next little step starts here.</p>
+    <div class="intro-progress"><i></i></div>
+  </div>
   <div class="demo-banner">A PRIVATE DEMO SPACE · Your data stays on this device</div>
   <header class="topbar"><a class="brand" href="#home" aria-label="Study Buddy home"><span class="brand-icon">✦</span>study<span>buddy</span></a><nav aria-label="Main navigation"><a href="#buddies">Buddies</a><a href="#sessions">Study plan</a><a href="#practice">Practice</a><a href="#diary">Diary</a><a href="#create">Create</a><a href="#tools">More</a></nav><button class="button button-small" id="addStudent">＋ Student</button></header>
   <main id="home">
