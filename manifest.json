@@ -1,3 +1,10 @@
 {
-  "name":"Study Buddy Expanded Demo","short_name":"Study Buddy","start_url":"./","scope":"./","display":"standalone","background_color":"#f8f8f2","theme_color":"#315c45","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]
+  "name": "Study Buddy — Your little learning universe",
+  "short_name": "Study Buddy",
+  "description": "A friendly, private learning demo space.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f8f2",
+  "theme_color": "#234d3b",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
